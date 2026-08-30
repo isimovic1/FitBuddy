@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Training log')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container">
+    <h2 class="mb-4">Training log</h2>
+
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <h5>My entries</h5>
+            <div th:if="${logs.isEmpty()}" class="alert alert-info">No entries yet.</div>
+            <table th:unless="${logs.isEmpty()}" class="table table-striped">
+                <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Note</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="l : ${logs}">
+                    <td th:text="${#temporals.format(l.date, 'dd.MM.yyyy')}">-</td>
+                    <td th:text="${l.note}">-</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="col-md-4">
+            <h5>Add entry</h5>
+            <form th:action="@{/log/add}" method="post">
+                <div class="mb-2">
+                    <label class="form-label">Date</label>
+                    <input type="date" name="date" class="form-control" required>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label">Note</label>
+                    <input type="text" name="note" class="form-control" placeholder="e.g. Leg day">
+                </div>
+                <button class="btn btn-primary" type="submit">Add</button>
+            </form>
+
+            <h5 class="mt-4">Monthly attendance</h5>
+            <div th:if="${stats.isEmpty()}" class="text-muted">No data yet.</div>
+            <table th:unless="${stats.isEmpty()}" class="table table-sm">
+                <thead>
+                <tr>
+                    <th>Month</th>
+                    <th>Sessions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="entry : ${stats}">
+                    <td th:text="${entry.key}">-</td>
+                    <td th:text="${entry.value}">-</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

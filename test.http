@@ -1,0 +1,23 @@
+### Login - dohvati tokene
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "member",
+  "password": "password"
+}
+
+### Refresh - novi access token
+POST http://localhost:8080/api/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "51236b0c-1737-4357-84eb-207ade05f35d"
+}
+
+### Sessions bez tokena - treba biti odbijeno
+GET http://localhost:8080/api/sessions
+
+### Sessions s tokenom - treba raditi
+GET http://localhost:8080/api/sessions
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJtZW1iZXIiLCJpYXQiOjE3ODgxMDYyMzcsImV4cCI6MTc4ODEwNjUzN30.Yr6A8KjYLCVgU5EjY8kJPwUqEXnihLGy4p1A1kjfDtNDVpnt-FK9v1YLDVvdmonf

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Manage rooms')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Rooms</h2>
+        <a th:href="@{/admin/rooms/new}" class="btn btn-primary">+ New room</a>
+    </div>
+
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>Capacity</th>
+            <th>Description</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="r : ${rooms}">
+            <td th:text="${r.name}">-</td>
+            <td th:text="${r.capacity}">-</td>
+            <td th:text="${r.description}">-</td>
+            <td>
+                <a th:href="@{/admin/rooms/edit/{id}(id=${r.id})}" class="btn btn-sm btn-outline-secondary">Edit</a>
+                <form th:action="@{/admin/rooms/delete/{id}(id=${r.id})}" method="post" class="d-inline">
+                    <button class="btn btn-sm btn-outline-danger" type="submit"
+                            onclick="return confirm('Delete this room?')">Delete
+                    </button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

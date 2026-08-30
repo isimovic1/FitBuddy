@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Login history')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container">
+    <h2 class="mb-4">Login history</h2>
+
+    <div th:if="${audits.isEmpty()}" class="alert alert-info">No login records yet.</div>
+
+    <table th:unless="${audits.isEmpty()}" class="table table-striped">
+        <thead>
+        <tr>
+            <th>User</th>
+            <th>Time</th>
+            <th>IP address</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="a : ${audits}">
+            <td th:text="${a.username}">-</td>
+            <td th:text="${#temporals.format(a.loginTime, 'dd.MM.yyyy HH:mm:ss')}">-</td>
+            <td th:text="${a.ipAddress}">-</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Schedule')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container">
+    <h2 class="mb-4">Training schedule</h2>
+
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+    <div th:if="${sessions.isEmpty()}" class="alert alert-info">
+        There are currently no scheduled sessions.
+    </div>
+
+    <table th:unless="${sessions.isEmpty()}" class="table table-striped">
+        <thead>
+        <tr>
+            <th>Date and time</th>
+            <th>Training</th>
+            <th>Trainer</th>
+            <th>Room</th>
+            <th>Type</th>
+            <th>Capacity</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="s : ${sessions}">
+            <td th:text="${#temporals.format(s.startTime, 'dd.MM.yyyy HH:mm')}">-</td>
+            <td th:text="${s.trainingType.name}">-</td>
+            <td th:text="${s.trainer.firstName + ' ' + s.trainer.lastName}">-</td>
+            <td th:text="${s.room.name}">-</td>
+            <td th:text="${s.sessionType}">-</td>
+            <td th:text="${s.capacity}">-</td>
+            <td>
+                <form sec:authorize="hasRole('MEMBER')"
+                      th:action="@{/reservations/book/{id}(id=${s.id})}" method="post">
+                    <button class="btn btn-sm btn-primary" type="submit">Book</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Report')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container">
+    <h2 class="mb-4">Occupancy & revenue report</h2>
+
+    <form th:action="@{/admin/report}" method="get" class="row g-2 mb-4" style="max-width: 600px;">
+        <div class="col">
+            <label class="form-label">From</label>
+            <input type="date" name="from" class="form-control" th:value="${from}" required>
+        </div>
+        <div class="col">
+            <label class="form-label">To</label>
+            <input type="date" name="to" class="form-control" th:value="${to}" required>
+        </div>
+        <div class="col-auto align-self-end">
+            <button type="submit" class="btn btn-primary">Show</button>
+        </div>
+    </form>
+
+    <div th:if="${rows != null}">
+        <div th:if="${rows.isEmpty()}" class="alert alert-info">No sessions in this period.</div>
+
+        <table th:unless="${rows.isEmpty()}" class="table table-striped">
+            <thead>
+            <tr>
+                <th>Date & time</th>
+                <th>Training</th>
+                <th>Room</th>
+                <th>Occupancy</th>
+                <th>Revenue (€)</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="r : ${rows}">
+                <td th:text="${#temporals.format(r.startTime, 'dd.MM.yyyy HH:mm')}">-</td>
+                <td th:text="${r.trainingType}">-</td>
+                <td th:text="${r.room}">-</td>
+                <td th:text="${r.booked + ' / ' + r.capacity}">-</td>
+                <td th:text="${r.revenue}">-</td>
+            </tr>
+            </tbody>
+            <tfoot th:unless="${rows.isEmpty()}">
+            <tr class="fw-bold">
+                <td colspan="4" class="text-end">Total revenue:</td>
+                <td th:text="${total}">-</td>
+            </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

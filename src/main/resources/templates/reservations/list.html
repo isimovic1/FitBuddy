@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('My reservations')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container">
+    <h2 class="mb-4">My reservations</h2>
+
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+    <div th:if="${reservations.isEmpty()}" class="alert alert-info">
+        You have no reservations yet.
+    </div>
+
+    <table th:unless="${reservations.isEmpty()}" class="table table-striped">
+        <thead>
+        <tr>
+            <th>Session</th>
+            <th>Date and time</th>
+            <th>Trainer</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="r : ${reservations}">
+            <td th:text="${r.session.trainingType.name}">-</td>
+            <td th:text="${#temporals.format(r.session.startTime, 'dd.MM.yyyy HH:mm')}">-</td>
+            <td th:text="${r.session.trainer.firstName + ' ' + r.session.trainer.lastName}">-</td>
+            <td>
+                <span th:if="${r.status.name() == 'ACTIVE'}" class="badge bg-success">Active</span>
+                <span th:if="${r.status.name() == 'CANCELLED'}" class="badge bg-secondary">Cancelled</span>
+            </td>
+            <td>
+                <form th:if="${r.status.name() == 'ACTIVE'}"
+                      th:action="@{/reservations/cancel/{id}(id=${r.id})}" method="post">
+                    <button class="btn btn-sm btn-outline-danger" type="submit">Cancel</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

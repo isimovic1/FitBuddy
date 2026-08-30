@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Admin')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container">
+    <h2 class="mb-4">Admin dashboard</h2>
+    <div class="list-group">
+        <a th:href="@{/admin/trainers}" class="list-group-item list-group-item-action">Manage trainers</a>
+        <a th:href="@{/admin/rooms}" class="list-group-item list-group-item-action">Manage rooms</a>
+        <a th:href="@{/admin/training-types}" class="list-group-item list-group-item-action">Manage training types</a>
+        <a th:href="@{/admin/members}" class="list-group-item list-group-item-action">Manage members</a>
+        <a th:href="@{/admin/login-history}" class="list-group-item list-group-item-action">Login history</a>
+        <a th:href="@{/admin/report}" class="list-group-item list-group-item-action">Occupancy & revenue report</a>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Training type form')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container">
+    <h2 class="mb-4" th:text="${type.id == null ? 'New training type' : 'Edit training type'}">Type</h2>
+
+    <form th:action="@{/admin/training-types/save}" th:object="${type}" method="post" style="max-width: 500px;">
+        <input type="hidden" th:field="*{id}">
+        <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input type="text" th:field="*{name}" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea th:field="*{description}" class="form-control" rows="2"></textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Duration (minutes)</label>
+            <input type="number" th:field="*{durationMin}" class="form-control" required min="1">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Price (€)</label>
+            <input type="number" step="0.01" th:field="*{price}" class="form-control" required min="0">
+        </div>
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a th:href="@{/admin/training-types}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

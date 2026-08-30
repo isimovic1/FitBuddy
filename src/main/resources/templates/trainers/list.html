@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Trainers')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container">
+    <h2 class="mb-4">Trainers</h2>
+
+    <div class="row">
+        <div class="col-md-4" th:each="t : ${trainers}">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title" th:text="${t.firstName + ' ' + t.lastName}">Name</h5>
+                    <h6 class="card-subtitle mb-2 text-muted" th:text="${t.speciality}">Speciality</h6>
+                    <a th:href="@{/trainers/{id}(id=${t.id})}" class="btn btn-sm btn-outline-primary">Profil</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
